@@ -55,15 +55,6 @@ int main()
     std::cout << "Moved: " << moved << "\n";
     std::cout << "Source after move: " << list << " (size=" << list.GetSize() << ")\n\n";
 
-    try
-    {
-        list[100];
-    }
-    catch (const std::out_of_range &e)
-    {
-        std::cout << "Caught: " << e.what() << "\n";
-    }
-
     std::cout << "\n";
     AdressBook(5, 3);
 
