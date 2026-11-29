@@ -88,7 +88,10 @@ public:
     {
         if (this != &other)
         {
-            this->~TwoLinkedLists();
+            while (_head)
+            {
+                this->pop_head();
+            }
 
             push_tail(other);
         }
@@ -100,7 +103,10 @@ public:
     {
         if (this != &other)
         {
-            this->~TwoLinkedLists();
+            while (_head)
+            {
+                this->pop_head();
+            }
 
             _head = other._head;
             _size = other._size;
@@ -129,7 +135,6 @@ public:
                 current = current->_next;
             }
 
-            new_node->_next = nullptr;
             new_node->_prev = current;
 
             current->_next = new_node;
@@ -181,7 +186,7 @@ public:
         {
             if (_head == nullptr)
             {
-                throw std::out_of_range("Index is out");
+                throw std::out_of_range("List empty");
             }
 
             Node *current = _head;
@@ -213,7 +218,7 @@ public:
 
             if (_head == nullptr)
             {
-                throw std::out_of_range("Index is out");
+                throw std::out_of_range("List empty");
             }
 
             if (current->_next == nullptr)
@@ -249,7 +254,7 @@ public:
         {
             if (current->_info == info)
             {
-                if (current->_prev != nullptr)
+                if (current->_prev)
                 {
                     current->_prev->_next = current->_next;
                 }
