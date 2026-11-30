@@ -7,12 +7,13 @@ import tllist;
 {
 }*/
 
-export void CombSort(std::vector<int> &vector)
+export stats CombSort(std::vector<int> &vector)
 {
+    stats comb_sort;
 
     if (vector.empty())
     {
-        return;
+        return comb_sort;
     }
 
     float coef = 1.25;
@@ -22,11 +23,13 @@ export void CombSort(std::vector<int> &vector)
     {
         for (int i = 0; i + interval < vector.size(); ++i)
         {
+            ++comb_sort.comparison_count;
             if (vector[i] > vector[i + interval])
             {
                 int temp = vector[i];
                 vector[i] = vector[i + interval];
                 vector[i + interval] = temp;
+                comb_sort.copy_count += 3;
             }
 
             else
@@ -37,6 +40,8 @@ export void CombSort(std::vector<int> &vector)
 
         interval = interval / coef;
     }
+
+    return comb_sort;
 }
 
 /*export void NaturalTwoWayMergeSort(std::vector<int> vector)
