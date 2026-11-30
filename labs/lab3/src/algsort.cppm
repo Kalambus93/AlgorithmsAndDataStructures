@@ -9,29 +9,27 @@ import tllist;
 
 export void CombSort(std::vector<int> &vector)
 {
+
+    if (vector.empty())
+    {
+        return;
+    }
+
     float coef = 1.25;
-    std::size_t interval = vector.size();
-
-    int *end = &vector[interval - 1];
-
-    int *pair_one = nullptr;
-    int *pair_two = nullptr;
+    std::size_t interval = vector.size() - 1;
 
     while (interval >= 1)
     {
-        for (int i = 0; i + interval - 1 < vector.size(); ++i)
+        for (int i = 0; i + interval < vector.size(); ++i)
         {
-            pair_one = &vector[i];
-            pair_two = &vector[i + interval - 1];
-
-            if (*pair_one > *pair_two)
+            if (vector[i] > vector[i + interval])
             {
-                int temp = *pair_one;
-                *pair_one = *pair_two;
-                *pair_two = temp;
+                int temp = vector[i];
+                vector[i] = vector[i + interval];
+                vector[i + interval] = temp;
             }
 
-            else if (*pair_one == *pair_two || *pair_one < *pair_two)
+            else
             {
                 continue;
             }
