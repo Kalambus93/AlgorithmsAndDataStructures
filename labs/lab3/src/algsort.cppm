@@ -3,10 +3,53 @@ export module algsort;
 import std;
 import tllist;
 
-/*export void SimpleInclusion(std::vector<int> &vector)
+export stats SimpleInclusion(std::vector<int> &vector)
 {
-}*/
+    stats simple_inclusion;
 
+    if (vector.empty())
+    {
+        return simple_inclusion;
+    }
+
+    TwoLinkedLists<int> list;
+    for (std::size_t i = 0; i < vector.size(); ++i)
+    {
+        list.push_tail(vector[i]);
+    }
+
+    for (int i = 1; i < list.GetSize(); ++i)
+    {
+        int key = list[i];
+        int j = i - 1;
+
+        while (j >= 0)
+        {
+            simple_inclusion.comparison_count++;
+
+            if (list[j] > key)
+            {
+                list[j + 1] = list[j];
+                simple_inclusion.copy_count++;
+                j--;
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        list[j + 1] = key;
+        simple_inclusion.copy_count++;
+    }
+
+    for (int i = 0; i < list.GetSize(); ++i)
+    {
+        vector[i] = list[i];
+    }
+
+    return simple_inclusion;
+}
 export stats CombSort(std::vector<int> &vector)
 {
     stats comb_sort;
