@@ -50,21 +50,30 @@ export stats SimpleInclusion(std::vector<int> &vector)
 
     return simple_inclusion;
 }
+
 export stats CombSort(std::vector<int> &vector)
 {
     stats comb_sort;
 
-    if (vector.empty())
+    if (vector.size() < 2)
     {
         return comb_sort;
     }
 
     float coef = 1.25;
     std::size_t interval = vector.size() - 1;
+    bool swapped = true;
 
-    while (interval >= 1)
+    while (interval >= 1 || swapped)
     {
-        for (int i = 0; i + interval < vector.size(); ++i)
+        if (interval < 1)
+        {
+            interval = 1;
+        }
+
+        swapped = false;
+
+        for (std::size_t i = 0; i + interval < vector.size(); ++i)
         {
             ++comb_sort.comparison_count;
             if (vector[i] > vector[i + interval])
@@ -73,11 +82,8 @@ export stats CombSort(std::vector<int> &vector)
                 vector[i] = vector[i + interval];
                 vector[i + interval] = temp;
                 comb_sort.copy_count += 3;
-            }
 
-            else
-            {
-                continue;
+                swapped = true;
             }
         }
 
