@@ -29,6 +29,38 @@ export double Randomizer(double a, double b)
     return dis(gen);
 }
 
+export std::vector<int> generateRandom(int size)
+{
+    static std::mt19937 gen(std::random_device{}());
+    std::uniform_int_distribution<int> dist(0, 32767);
+    std::vector<int> vec(size);
+    for (int i = 0; i < size; ++i)
+    {
+        vec[i] = dist(gen);
+    }
+    return vec;
+}
+
+export std::vector<int> generateSorted(int size)
+{
+    std::vector<int> vec(size);
+    for (int i = 0; i < size; ++i)
+    {
+        vec[i] = i;
+    }
+    return vec;
+}
+
+export std::vector<int> generateReverseSorted(int size)
+{
+    std::vector<int> vec(size);
+    for (int i = 0; i < size; ++i)
+    {
+        vec[i] = size - i;
+    }
+    return vec;
+}
+
 export template <typename T>
 class TwoLinkedLists
 {
