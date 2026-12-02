@@ -65,7 +65,7 @@ void TestA(std::vector<int> sizes, int flag, int count_rand_arr)
                 std::vector<int> temp(size);
                 temp = generateRandom(size);
 
-                stats result = SimpleInclusion();
+                stats result = SimpleInclusion(temp);
 
                 average_copy += result.copy_count;
                 average_comparison += result.comparison_count;
