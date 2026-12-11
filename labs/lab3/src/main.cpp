@@ -124,8 +124,6 @@ void TestA(std::vector<int> sizes, int flag, int count_rand_arr, int flag_point,
     }
 }
 
-// 0 - двухпутевое, 1 - расческа, 2 - вставки
-// 0 - a, 1 - b, 2 - c
 int main()
 {
     std::vector<int> sizes = {1000, 2000, 3000, 10000, 25000, 50000};

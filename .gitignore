@@ -2,3 +2,6 @@
 build/
 out/
 *txt
+*csv
+*xlsx
+.gitignore
